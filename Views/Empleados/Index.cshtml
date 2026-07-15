@@ -1,0 +1,25 @@
+﻿@model List<EmpleadosApp.Models.Empleado>
+
+<h1>Empleados</h1>
+<a asp-action="Create" class="btn btn-primary mb-3">+ Nuevo empleado</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Nombre</th><th>Cédula</th><th>Cargo</th><th>Salario</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Nombre</td>
+                <td>@e.Cedula</td>
+                <td>@e.Cargo</td>
+                <td>RD$ @e.Salario</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@e.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@e.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+﻿@model EmpleadosApp.Models.Empleado
+
+<h1>Editar empleado</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />   @* IMPRESCINDIBLE: dice cuál editar *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cedula"></label>
+        <input asp-for="Cedula" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cargo"></label>
+        <input asp-for="Cargo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Salario"></label>
+        <input asp-for="Salario" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
